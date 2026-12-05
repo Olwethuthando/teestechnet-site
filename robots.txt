@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olwethuthando.github.io/teestechnet-site/sitemap.xml

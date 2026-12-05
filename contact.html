@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Tee'sTechNet</title>
+<meta name="description" content="Request a consultation with Tee'sTechNet. WhatsApp or call 073 358 6281, or send your project details online.">
+<link rel="canonical" href="https://olwethuthando.github.io/teestechnet-site/contact.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#141017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tee'sTechNet">
+<meta property="og:title" content="Contact — Tee'sTechNet">
+<meta property="og:description" content="Request a consultation with Tee'sTechNet. WhatsApp or call 073 358 6281, or send your project details online.">
+<meta property="og:url" content="https://olwethuthando.github.io/teestechnet-site/contact.html">
+<meta property="og:image" content="https://olwethuthando.github.io/teestechnet-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tee'sTechNet home">
+      <img src="assets/icon.svg" alt="" width="38" height="38">
+      <span><b>Tee's<span>TechNet</span></b><small>Software development &amp; digital solutions</small></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">&#9776;</button>
+    <nav class="nav" id="nav"><a href="services.html">Services</a><a href="work.html">Work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="btn btn-pink" href="contact.html">Request a consultation</a></nav>
+  </div>
+</header>
+<main>
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,6vw,72px)}
+form{display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}
+legend,label.l{font-weight:600;font-size:15px;margin-bottom:8px;display:block;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.chip input:checked+span{border-color:var(--pink);background:#fdeef5;color:#a01f5d;font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--pink-2);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=email],select,textarea{width:100%;font:16px var(--body);padding:12px 14px;border:1px solid #d9ced5;border-radius:10px;background:#fff;color:var(--text);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(232,62,140,.18)}
+.req{color:var(--pink)}
+#msg{font-size:15px;padding:14px 16px;border-radius:10px;background:var(--soft);display:none}
+.side{display:grid;gap:14px;align-content:start}
+.side .box{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none}
+.side a.box:hover{border-color:var(--pink-2)}
+.side small{color:var(--muted);font-size:13.5px;display:block}
+.side b{font-size:17px;overflow-wrap:anywhere}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<section class="pagehead"><div class="wrap">
+  <p class="crumb">Contact</p>
+  <h1>Request a consultation</h1>
+  <p class="lede">Tell me what you need. I'll reply with questions or a proposed next step.</p>
+</div></section>
+<section class="band"><div class="wrap cgrid">
+  <form id="f" novalidate>
+    <fieldset><legend>What do you need?</legend><div class="chips"><label class="chip"><input type="radio" name="need" value="Website" checked><span>Website</span></label><label class="chip"><input type="radio" name="need" value="Mobile app"><span>Mobile app</span></label><label class="chip"><input type="radio" name="need" value="Dashboard / BI"><span>Dashboard / BI</span></label><label class="chip"><input type="radio" name="need" value="Custom system"><span>Custom system</span></label><label class="chip"><input type="radio" name="need" value="Ongoing support"><span>Ongoing support</span></label><label class="chip"><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+    <div class="two">
+      <div><label class="l" for="name">Your name <span class="req">*</span></label><input type="text" id="name" autocomplete="name" required></div>
+      <div><label class="l" for="email">Email <span class="req">*</span></label><input type="email" id="email" autocomplete="email" required></div>
+    </div>
+    <div><label class="l" for="co">Company (optional)</label><input type="text" id="co" autocomplete="organization"></div>
+    <div class="two">
+      <div><label class="l" for="budget">Budget</label><select id="budget"><option>Not sure yet</option><option>Under R10,000</option><option>R10,000 – R25,000</option><option>R25,000 – R75,000</option><option>R75,000+</option></select></div>
+      <div><label class="l" for="time">Timeline</label><select id="time"><option>Flexible</option><option>As soon as possible</option><option>Within a month</option><option>1–3 months</option></select></div>
+    </div>
+    <div><label class="l" for="det">What should the system do? <span class="req">*</span></label><textarea id="det" required placeholder="e.g. Customers should book appointments online and get a WhatsApp confirmation."></textarea></div>
+    <p id="msg" role="status"></p>
+    <div><div class="actions" style="margin-top:0"><button class="btn btn-wa" type="submit" value="wa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Send on WhatsApp</button><button class="btn btn-pink" type="submit" value="email">Send by email</button></div><p class="muted small" style="margin-top:10px">Either button opens WhatsApp or your email app with your details already filled in — just press send.</p></div>
+  </form>
+  <aside class="side">
+    <a class="box wa" href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener"><small>WhatsApp — quickest reply</small><b>073 358 6281</b><span class="btn btn-wa" style="margin-top:12px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Chat on WhatsApp</span></a>
+    <a class="box" href="mailto:olwethuthando63@gmail.com"><small>Email</small><b>olwethuthando63@gmail.com</b></a>
+    <a class="box" href="tel:+27733586281"><small>Phone</small><b>073 358 6281</b></a>
+    <a class="box" href="https://www.linkedin.com/in/olwethuthando-phile-337416190" target="_blank" rel="noopener"><small>LinkedIn</small><b>Olwethuthando Phile &#8599;</b></a>
+    <div class="box"><small>Location</small><b>Piet Retief, Mpumalanga</b><small style="margin-top:4px">Remote work for clients anywhere in South Africa.</small></div>
+  </aside>
+</div></section>
+<script>
+{
+  const TO='olwethuthando63@gmail.com';
+  const f=document.getElementById('f'),m=document.getElementById('msg'),v=id=>document.getElementById(id).value.trim();
+  const say=t=>{m.style.display='block';m.textContent=t};
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const via=(e.submitter&&e.submitter.value)||'wa';
+    const miss=[['name','your name'],['email','your email'],['det','what the system should do']].filter(([i])=>!v(i));
+    if(miss.length){say('Please add '+miss.map(x=>x[1]).join(', ')+'.');document.getElementById(miss[0][0]).focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){say('Please check your email address.');document.getElementById('email').focus();return}
+    const need=f.querySelector('input[name=need]:checked').value;
+    const body=['Need: '+need,'Name: '+v('name'),'Email: '+v('email'),'Company: '+(v('co')||'-'),'Budget: '+v('budget'),'Timeline: '+v('time'),'','Details:',v('det')].join('\n');
+    if(via==='wa'){
+      const w=window.open('https://wa.me/27733586281?text='+encodeURIComponent('Hi, I would like a consultation.\n\n'+body),'_blank','noopener');
+      if(!w)location.href='https://wa.me/27733586281?text='+encodeURIComponent(body);
+      say('WhatsApp should open with your message ready. If it does not, message 073 358 6281 on WhatsApp directly.');
+    }else{
+      location.href='mailto:'+TO+'?subject='+encodeURIComponent('Consultation request: '+need)+'&body='+encodeURIComponent(body);
+      say('Your email app should open with the message ready to send. If it does not, email '+TO+' directly.');
+    }
+  });
+}
+</script></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px"><img src="assets/icon.svg" alt="" width="38" height="38"><span><b>Tee's<span>TechNet</span></b></span></a>
+        <p style="max-width:40ch">Websites, mobile apps, dashboards and custom business systems — built to keep working long after launch.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:olwethuthando63@gmail.com">olwethuthando63@gmail.com</a></li>
+          <li><a href="tel:+27733586281">073 358 6281</a></li>
+          <li><a href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener">WhatsApp 073 358 6281</a></li>
+          <li>Piet Retief, Mpumalanga</li>
+          <li><a href="https://www.linkedin.com/in/olwethuthando-phile-337416190" rel="noopener" target="_blank">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base"><span>&copy; <span id="yr">2026</span> Tee'sTechNet. All rights reserved.</span><span>Prices in South African rand (ZAR).</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span>Chat on WhatsApp</span></a>
+<script>
+{
+  const b=document.querySelector('.menu'),n=document.getElementById('nav');
+  b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

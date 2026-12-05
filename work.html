@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Tee'sTechNet</title>
+<meta name="description" content="Projects by Tee'sTechNet: plant maintenance platform, repairables tracking system, Auto Glow car wash system, Beauty Plug by Tivetonkhe, Potential Hair Trader, stores labelling and Power BI reporting.">
+<link rel="canonical" href="https://olwethuthando.github.io/teestechnet-site/work.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#141017">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tee'sTechNet">
+<meta property="og:title" content="Work — Tee'sTechNet">
+<meta property="og:description" content="Projects by Tee'sTechNet: plant maintenance platform, repairables tracking system, Auto Glow car wash system, Beauty Plug by Tivetonkhe, Potential Hair Trader, stores labelling and Power BI reporting.">
+<meta property="og:url" content="https://olwethuthando.github.io/teestechnet-site/work.html">
+<meta property="og:image" content="https://olwethuthando.github.io/teestechnet-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tee'sTechNet home">
+      <img src="assets/icon.svg" alt="" width="38" height="38">
+      <span><b>Tee's<span>TechNet</span></b><small>Software development &amp; digital solutions</small></span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">&#9776;</button>
+    <nav class="nav" id="nav"><a href="services.html">Services</a><a href="work.html" aria-current=page>Work</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="btn btn-pink" href="contact.html">Request a consultation</a></nav>
+  </div>
+</header>
+<main><style>
+.proj{padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.proj .l,.proj .r{display:flex;flex-direction:column;gap:12px}
+.proj .r{flex:1}
+.proj .kind{font-size:13px;font-weight:600;color:var(--pink)}
+.proj .desc{color:var(--muted)}
+.proj ul{margin:2px 0 0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+.proj ul li::marker{color:var(--pink-2)}
+.proj .tags{margin-top:auto;padding-top:6px}
+.proj .btn{align-self:flex-start;margin-top:6px}
+.proj .note.live{color:#1f7a4d;font-weight:500}
+.proj .note{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.met{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:baseline;background:var(--soft);border-radius:10px;padding:12px 14px}
+.met b{font:700 28px/1 var(--head);color:var(--pink)}
+.met span{font-weight:600}
+.met small{grid-column:1/-1;color:var(--muted);font-size:13px;margin-top:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+</style>
+<style>
+.wk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wk .feat{grid-column:1/-1}
+@media (min-width:900px){.wk .feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}}
+@media (max-width:760px){.wk{grid-template-columns:1fr}}
+.olist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}
+.olist li{padding:18px 0;border-bottom:1px solid var(--line)}
+.olist p{color:var(--muted);font-size:15px;margin-top:4px}
+</style>
+<section class="pagehead"><div class="wrap">
+  <p class="crumb">Work</p>
+  <h1>Systems in daily use — on the shop floor and online.</h1>
+  <p class="lede">Most of my work runs inside a production plant, where downtime costs money and audits are real. The same standards go into every client website.</p>
+</div></section>
+<section class="band soft"><div class="wrap"><div class="pgrid wk"><article class="proj glow feat" id="plant" style="--d:-0.0s">
+  <div class="l"><p class="kind">Enterprise system · Internal</p><h3>Plant inspection & maintenance platform</h3><p class="desc">A three-tier platform that replaced paper inspection sheets on a production plant. Artisans complete inspections on an Android device in the field; supervisors manage equipment, schedules and findings in a web admin app; everything syncs through Web APIs into SQL Server and feeds Power BI.</p></div><div class="r"><ul><li>Equipment lifecycle tracking from install to retirement</li><li>Scheduled inspections with findings captured on site</li><li>One database shared by field app, web app and reports</li></ul><div class="met"><b>100%</b><span>regulatory inspection adherence, plant-wide</span><small>Statutory inspections completed on schedule, tracked in the platform's own compliance reporting.</small></div><div class="tags"><span>ASP.NET MVC</span><span>Xamarin (Android)</span><span>Web API</span><span>SQL Server</span><span>Power BI</span></div><p class="note">Internal system — not publicly accessible. A walkthrough can be arranged on request.</p></div>
+</article><article class="proj glow feat" id="autoglow" style="--d:-1.3s">
+  <div class="l"><p class="kind">Client system · Live</p><h3>Auto Glow — car wash management system</h3><p class="desc">A complete system for Ignationz Car Wash in Emagadeni. Attendants log each car on an Android phone, either by scanning the licence disc or picking make, body type and model from a list, which also sets the price. The owner gets an SMS when the wash starts, including any damage noted at drop-off, and another when the car is ready for collection.</p></div><div class="r"><ul><li>Android app for attendants and a web app for the owner</li><li>Licence-disc scanning and make, body and model pick-lists</li><li>SMS updates to car owners at drop-off and collection</li><li>Staff roles, login lockout and admin-only reports</li></ul><div class="tags"><span>ASP.NET Web API</span><span>Android app</span><span>Web app</span><span>SQL Server</span><span>BulkSMS</span></div><p class="note live">Live at the car wash. Final refinements in progress.</p></div>
+</article><article class="proj glow" id="hair" style="--d:-2.6s">
+  <div class="l"><p class="kind">Client website · Live</p><h3>Potential Hair Trader</h3><p class="desc">Website for a wigs and hair studio in Piet Retief, run by founder Promise Mncube since 2020. Clients browse services and book an appointment online in three steps: choose a service, pick an open slot, then wait for the studio to confirm.</p></div><div class="r"><ul><li>Three-step online booking</li><li>Services for installs, customisation, treatments, revamps and custom wigs</li><li>Before-and-after galleries, WhatsApp and Instagram links</li></ul><div class="tags"><span>HTML/CSS/JS</span><span>Multi-page site</span><span>WhatsApp links</span><span>GitHub Pages</span></div><a class="btn btn-line" href="https://olwethuthando.github.io/potential-hair-trader/" target="_blank" rel="noopener">Visit the live site &#8599;</a></div>
+</article><article class="proj glow" id="repairables" style="--d:-3.9s">
+  <div class="l"><p class="kind">Enterprise system · Internal</p><h3>Repairables tracking system</h3><p class="desc">Tracks repairable components — motors, pumps, gearboxes and similar spares — from the moment they leave the plant for an external repairer until they are back on the stores shelf. Replaces email threads and spreadsheets with one record per item.</p></div><div class="r"><ul><li>Dispatch, quote, approval and return recorded per item</li><li>Repairer turnaround and cost history per component</li><li>Open-repairs view for stores and maintenance planners</li></ul><div class="tags"><span>ASP.NET MVC</span><span>SQL Server</span><span>Power BI</span></div><p class="note">Internal system — not publicly accessible. A walkthrough can be arranged on request.</p></div>
+</article><article class="proj glow" id="beautyplug" style="--d:-5.2s">
+  <div class="l"><p class="kind">Client website · Live</p><h3>Beauty Plug by Tivetonkhe</h3><p class="desc">Website and booking system for a lash extension studio in Emagadeni. Clients choose a lash style and an open time slot; taken slots are blocked; each booking stays pending until the owner accepts it, then is confirmed on WhatsApp.</p></div><div class="r"><ul><li>Online booking with live time slots</li><li>Admin dashboard to accept or decline bookings</li><li>Price list, gallery of recent sets and WhatsApp click-to-chat</li></ul><div class="tags"><span>HTML/CSS/JS</span><span>Firebase (bookings)</span><span>WhatsApp links</span><span>GitHub Pages</span></div><a class="btn btn-line" href="https://olwethuthando.github.io/BeautyPlug-by-Tive/" target="_blank" rel="noopener">Visit the live site &#8599;</a></div>
+</article><article class="proj glow" id="sganzo" style="--d:-6.5s">
+  <div class="l"><p class="kind">Client website & platform</p><h3>Sganzo Mag</h3><p class="desc">A competition website with a management back-end for the organisers: entries, payments and results in one place, with the client on a monthly maintenance plan after launch.</p></div><div class="r"><ul><li>Competition entry and management platform</li><li>Payfast payment integration</li><li>Domain, hosting and ongoing maintenance</li></ul><div class="tags"><span>SQL database</span><span>Payfast</span><span>Hosting setup</span></div></div>
+</article><article class="proj glow" id="labels" style="--d:-7.8s">
+  <div class="l"><p class="kind">Enterprise system · Internal</p><h3>Stores labelling system</h3><p class="desc">A web app the stores team uses to print bin and location labels straight to networked label printers. Staff search the parts catalogue, choose a label template and a printer, set the quantity and print — no more handwritten or spreadsheet labels.</p></div><div class="r"><ul><li>Search items by number, description or bin location</li><li>Barcode labels from ZPL templates, sent to network printers</li><li>Sign-in with company network accounts, with admin and stores-admin roles</li><li>Admin pages for printers, templates and users</li></ul><div class="tags"><span>Blazor (.NET 8)</span><span>Entity Framework Core</span><span>SQL Server</span><span>Active Directory</span><span>ZPL printing</span></div><p class="note">Internal system — not publicly accessible. A walkthrough can be arranged on request.</p></div>
+</article><article class="proj glow" id="bi" style="--d:-9.1s">
+  <div class="l"><p class="kind">Business intelligence · Internal</p><h3>Operational Power BI reporting</h3><p class="desc">Rolling 365-day dashboards for downtime, equipment performance, production and maintenance backlog. Python and VBA scripts collect and clean the source data automatically, so reports are ready without being rebuilt by hand.</p></div><div class="r"><ul><li>Downtime and equipment performance trends</li><li>Production and maintenance backlog views</li><li>Automated data preparation in Python and VBA</li></ul><div class="met"><b>~70%</b><span>less manual reporting effort</span><small>Hours spent compiling the same reports before and after automation.</small></div><div class="tags"><span>Power BI</span><span>DAX</span><span>Python</span><span>VBA</span><span>SQL Server</span></div><p class="note">Internal system — not publicly accessible. A walkthrough can be arranged on request.</p></div>
+</article></div></div></section>
+<section class="band"><div class="wrap">
+  <div class="head2"><div><h2>Also built</h2><p class="muted" style="margin-top:10px">Smaller internal tools, each replacing a paper form or a spreadsheet.</p></div></div>
+  <ul class="olist"><li><h3>Motor lifecycle system</h3><p>History of every motor: installs, failures, rewinds and replacements.</p></li><li><h3>Canteen ticket system</h3><p>Digital meal tickets — now being upgraded with facial biometric verification.</p></li><li><h3>Fleet maintenance system</h3><p>Service schedules and job cards for vehicles. In development.</p></li><li><h3>Work order digitisation</h3><p>Moving paper work orders to digital — product owner role.</p></li><li><h3>Store assistance parts lookup</h3><p>Quick lookup tool so artisans find the right part number first time.</p></li></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="cta">
+    <div><h2>Have a process that still runs on paper or spreadsheets?</h2>
+    <p>Tell me what it needs to do. You'll get a written scope, a fixed quote and a realistic timeline.</p></div>
+    <div class="actions" style="margin-top:0"><a class="btn btn-pink" href="contact.html">Request a consultation</a><a class="btn btn-wa" href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp me</a></div>
+  </div>
+</div></section></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:14px"><img src="assets/icon.svg" alt="" width="38" height="38"><span><b>Tee's<span>TechNet</span></b></span></a>
+        <p style="max-width:40ch">Websites, mobile apps, dashboards and custom business systems — built to keep working long after launch.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:olwethuthando63@gmail.com">olwethuthando63@gmail.com</a></li>
+          <li><a href="tel:+27733586281">073 358 6281</a></li>
+          <li><a href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener">WhatsApp 073 358 6281</a></li>
+          <li>Piet Retief, Mpumalanga</li>
+          <li><a href="https://www.linkedin.com/in/olwethuthando-phile-337416190" rel="noopener" target="_blank">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base"><span>&copy; <span id="yr">2026</span> Tee'sTechNet. All rights reserved.</span><span>Prices in South African rand (ZAR).</span></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/27733586281?text=Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span>Chat on WhatsApp</span></a>
+<script>
+{
+  const b=document.querySelector('.menu'),n=document.getElementById('nav');
+  b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
