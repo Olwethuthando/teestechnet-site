@@ -427,36 +427,154 @@ def work():
 {CTA}""" + FOOT
 
 
-def pricing():
-    rows = [
-        ("Once-off builds", "Quoted per project", "Websites, apps, dashboards and systems. Fixed price agreed in writing before work starts."),
-        ("Monthly maintenance", "From R3,500 / month", "Keeps your system secure, backed up and up to date. Scope set out in your agreement."),
-        ("New features & bug fixes", "R850 / hour", "For changes outside a maintenance plan. Estimated in hours before work begins."),
-        ("After-hours emergency support", "R1,800 / hour", "When a live system goes down outside business hours."),
-    ]
-    tr = "".join(f'<tr><td><b>{a}</b></td><td class="price">{b}</td><td>{c}</td></tr>' for a, b, c in rows)
-    return head("pricing.html", "Pricing", "Tee'sTechNet pricing: fixed quotes for builds, monthly maintenance from R3,500, development at R850 per hour.") + header("pricing.html") + f"""
+PRICING_STYLE = """
 <style>
-table{{width:100%;border-collapse:collapse;font-size:16px}}
-th{{text-align:left;font:600 14px var(--body);color:var(--muted);padding:0 16px 12px 0;border-bottom:2px solid var(--text)}}
-td{{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}}
-td.price{{font:700 19px/1.3 var(--head);color:var(--pink);white-space:nowrap}}
-td:last-child{{color:var(--muted)}}
-.fine{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:44px}}
-.fine div{{padding:22px;background:var(--soft);border-radius:var(--radius)}}
-.fine p{{color:var(--muted);font-size:15px;margin-top:6px}}
-@media(max-width:600px){{table thead{{display:none}}table tr{{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}}table td{{border:0;padding:3px 0}}}}
-</style>
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:600 14px var(--body);color:var(--muted);padding:0 16px 12px 0;border-bottom:2px solid var(--text)}
+td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.price{font:700 19px/1.3 var(--head);color:var(--pink);white-space:nowrap}
+td.what{color:var(--muted)}
+th.price,td.price{text-align:right;padding-right:0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px}
+.jump a:hover{border-color:var(--pink-2)}
+h3.sub{margin:48px 0 10px}
+.bundle{margin-top:36px;padding:26px;border-radius:var(--radius);background:var(--soft);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.bundle p{color:var(--muted);margin-top:6px;max-width:60ch}
+.bundle .amt{text-align:right}
+.bundle .amt b{display:block;font:700 32px/1 var(--head);color:var(--pink);white-space:nowrap}
+.bundle .amt s{color:var(--muted);font-size:14px}
+.explain{padding:20px 22px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);margin-bottom:26px;max-width:760px}
+.explain p{color:var(--muted);margin-top:4px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px}
+.app{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:flex;flex-direction:column;gap:10px}
+.app .p{font:700 27px/1.1 var(--head);color:var(--pink);white-space:nowrap}
+.app .p small{font:500 14px var(--body);color:var(--muted)}
+.app>p{color:var(--muted);font-size:15.5px}
+.app ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.app .eg{font-size:14px;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.app.glow{--d:-2s}
+.app .flag{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pink);color:#fff}
+@media(max-width:600px){td.price,th.price{text-align:left}.bundle{grid-template-columns:1fr}.bundle .amt{text-align:left}}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:44px}
+.fine div{padding:22px;background:var(--soft);border-radius:var(--radius)}
+.fine p{color:var(--muted);font-size:15px;margin-top:6px}
+@media(max-width:600px){table thead{display:none}table tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}table td{border:0;padding:3px 0}}
+</style>"""
+
+# ---- Prices: change the numbers here, then rebuild ----
+WEB_PACKAGES = [
+    ("One-page site", "1 page with your services, contact details, WhatsApp button and map", "R2,950"),
+    ("Starter site", "Up to 4 pages, photo gallery, price list and contact form", "R5,100"),
+    ("Business site", "Up to 8 pages, custom design, enquiry forms and basic Google search setup", "R11,900"),
+    ("Professional site", "Up to 15 pages, a page for each service, projects gallery and Google setup", "R21,200"),
+    ("Online store", "Products, cart, Payfast or Yoco payments and order emails", "from R15,300"),
+]
+WEB_ADDONS = [
+    ("Online booking system", "Clients pick a service and an open time; you confirm", "R3,400"),
+    ("WhatsApp alerts + owner dashboard", "See and manage bookings or enquiries in one place", "R1,700"),
+    ("CV or file upload", "Files sent straight to your inbox", "R1,700"),
+    ("Online payments", "Payfast or Yoco", "R2,500"),
+    ("Extra page", "Per page", "R700"),
+    ("Hero video", "Your video edited, compressed and placed on the home page", "R850"),
+    ("Photo or projects gallery", "Photos of your work, sized to load fast", "R850"),
+    ("Google setup", "Google search and Google Business Profile", "R1,000"),
+    ("Logo design", "A simple logo for your site and social media", "R1,300"),
+    ("Writing your content", "Per page", "R400"),
+    ("Business email setup", "e.g. info@yourbusiness.co.za", "R500"),
+    ("Domain name", "Registered in your name, about R100–R150 a year", "At cost"),
+]
+BUNDLE = ("Salon bundle, for beauty and hair businesses",
+          "Starter site, online booking, WhatsApp alerts with an owner dashboard, and Google setup.",
+          "R9,800", "R11,200")
+APPS = [  # (title, price, intro, bullets, example, featured)
+    ("Simple business tool", "R15,000", "Replaces one paper form or spreadsheet.",
+     ["Works in any browser", "1 to 3 screens", "Staff logins", "Export to Excel"],
+     "inspection checklist, timesheet, visitor register", False),
+    ("Web app + API", "R30,000", "A system you and your staff open in the browser, on a computer or phone.",
+     ["Logins with staff roles", "Your own database", "Reports and dashboards", "Nothing to install"],
+     "booking portal, stock system, client portal", False),
+    ("Mobile app + API", "R34,000", "An Android app installed on your staff's phones.",
+     ["Can work with weak signal and sync later", "Camera and barcode scanning", "Your own database", "Installed on your phones or the Play Store"],
+     "field inspections, deliveries, job cards", False),
+    ("Mobile app + web app + API", "R55,000", "Staff use the phone app. You run the business from the web app.",
+     ["Everything in the two above", "One shared database", "Owner reports", "SMS alerts to your customers"],
+     "the Auto Glow car wash system", True),
+]
+APP_OPTIONS = [
+    ("Rent a ready-made system", "Use one of my existing systems, such as Auto Glow, set up for your business. No big build cost.", "R17,000 setup<br>+ R3,400 / month"),
+    ("iPhone version", "Added to any mobile app", "On enquiry"),
+    ("SMS alerts", "Billed on use", "R0.30 / SMS"),
+]
+CARE = [
+    ("Basic care", "Small sites: price and photo updates, small fixes", "R400 / month"),
+    ("Business care", "Business sites: updates, backups, form checks and a monthly report", "R800 / month"),
+    ("System support", "Apps and systems: hosting, bug fixes and support", "R3,400 / month"),
+    ("New features and fixes", "Work outside a plan, estimated before it starts", "R850 / hour"),
+    ("After-hours emergency", "When a live system goes down outside business hours", "R1,800 / hour"),
+]
+
+
+def price_table(cols, rows):
+    head_ = f'<thead><tr><th>{cols[0]}</th><th>{cols[1]}</th><th class="price">Price</th></tr></thead>'
+    body = "".join(f'  <tr><td><b>{a}</b></td><td class="what">{b}</td><td class="price">{c}</td></tr>\n' for a, b, c in rows)
+    return f'<table class="stack">{head_}<tbody>\n{body}  </tbody></table>'
+
+
+def ask(wa_text, label, subject):
+    return (f'<div class="actions"><a class="btn btn-wa" href="{WA}?text={wa_text}" target="_blank" rel="noopener">{label}</a>'
+            f'<a class="btn btn-line" href="mailto:{EMAIL}?subject={subject}">Email {EMAIL}</a></div>')
+
+
+def pricing():
+    def app_card(t, p, intro, bullets, eg, feat):
+        cls, flag = ("app glow", '<span class="flag">Full system</span>') if feat else ("app", "")
+        lis = "".join(f"<li>{b}</li>" for b in bullets)
+        return (f'    <article class="{cls}">{flag}<h3>{t}</h3><div class="p"><small>from</small> {p}</div>'
+                f'<p>{intro}</p><ul>{lis}</ul><p class="eg">e.g. {eg}</p></article>\n')
+    apps = "".join(app_card(*a) for a in APPS)
+    bt, bd, bp, bs = BUNDLE
+    desc = "Tee'sTechNet prices: websites from R2,950, apps and business systems from R15,000, monthly care from R400."
+    return head("pricing.html", "Pricing", desc) + header("pricing.html") + PRICING_STYLE + f"""
 <section class="pagehead"><div class="wrap">
   <p class="crumb">Pricing</p>
-  <h1>Clear rates. Written quotes. No surprises.</h1>
-  <p class="lede">Every project starts with a fixed quote based on an agreed scope. Ongoing work is billed at the rates below.</p>
+  <h1>Clear prices for websites and apps.</h1>
+  <p class="lede">Websites and apps are priced separately below. Find what fits, then WhatsApp or email me. I'll ask a few questions and send you a written quote.</p>
+  <nav class="jump" aria-label="Price sections"><a href="#websites">Websites</a><a href="#apps">Apps &amp; software</a><a href="#care">Monthly care</a></nav>
 </div></section>
-<section class="band"><div class="wrap">
-  <table><thead><tr><th>Service</th><th>Price</th><th>What it covers</th></tr></thead><tbody>{tr}</tbody></table>
+<section class="band" id="websites"><div class="wrap">
+  <div class="head2"><div><h2>Websites</h2><p class="muted" style="margin-top:10px">Once-off build prices. Every site works on phones and has a WhatsApp button.</p></div></div>
+  {price_table(("Package", "What's included"), WEB_PACKAGES)}
+
+  <h3 class="sub">Add-ons</h3>
+  {price_table(("Add-on", "Details"), WEB_ADDONS)}
+
+  <div class="bundle">
+    <div><h3>{bt}</h3><p>{bd}</p></div>
+    <div class="amt"><b>{bp}</b><s>{bs} separately</s></div>
+  </div>
+
+  {ask("Hi%20Tee%27sTechNet%2C%20I%27d%20like%20a%20quote%20for%20a%20website.", "WhatsApp me about a website", "Website%20quote")}
+</div></section>
+
+<section class="band soft" id="apps"><div class="wrap">
+  <div class="head2"><div><h2>Apps &amp; software</h2><p class="muted" style="margin-top:10px">For businesses that need more than a website: a system with logins that stores your data and does the work. These are starting prices; the final price depends on how many screens and reports you need.</p></div></div>
+  <div class="explain"><b>Every app includes its API.</b><p>The API is the engine in the background. It keeps your data safe in one database and lets your phone app and web app share it.</p></div>
+  <div class="apps">
+{apps}  </div>
+
+  <h3 class="sub">Other options</h3>
+  {price_table(("Option", "Details"), APP_OPTIONS)}
+
+  {ask("Hi%20Tee%27sTechNet%2C%20I%27d%20like%20to%20ask%20about%20an%20app%20or%20system.", "WhatsApp me about an app", "App%20or%20system%20enquiry")}
+</div></section>
+
+<section class="band" id="care"><div class="wrap">
+  <div class="head2"><div><h2>Monthly care and hourly rates</h2><p class="muted" style="margin-top:10px">Keeps your website or system secure, backed up and up to date after launch.</p></div></div>
+  {price_table(("Plan", "For"), CARE)}
   <div class="fine">
-    <div><h3>How quotes work</h3><p>After a discovery call you receive a written scope, price and timeline. Work starts once you approve it.</p></div>
-    <div><h3>Payment</h3><p>Larger builds are split into milestones, so you pay as you see working software.</p></div>
+    <div><h3>How quotes work</h3><p>Pick what fits and WhatsApp or email me. I'll ask a few questions, then send a written quote with a fixed price and timeline. Work starts once you approve it.</p></div>
+    <div><h3>Payment</h3><p>Websites: 50% to start and 50% at go-live. Apps are paid in milestones, so you pay as you see working software.</p></div>
     <div><h3>Your code, your data</h3><p>On final payment you own the code and the data. Nothing is locked to me.</p></div>
   </div>
 </div></section>
